@@ -1,0 +1,70 @@
+Teljes Név: Németh Martin
+Neptunkód: PMQ3MN
+Szak: Mérnökinformatika
+Tantárgy: Szkriptnyelvek
+
+Feladat leírása
+Grafikus felületű (tkinter) adatelemző eszköz, amely: adatokat fogad be TXT/CSV fájlból vagy generál 50 véletlen valós számot 0–100 között, kiszámítja az alapvető statisztikákat (N, átlag, medián, módusz, minimum, maximum), normalizálja az adatokat 0–1 tartományra, menti az adatokat és/vagy a minta statisztikai összefoglalóját TXT/CSV/SQLite formátumban, rendelkezik külön gombokhoz kötött eseménykezeléssel.
+
+Követelmények teljesítése
+Tanult modulok: tkinter, csv, sqlite3, random.
+Bemutatandó modul: app_mn.py (GUI logika, 3+ külön funkció).
+
+Saját modul/osztály/függvény MN monogrammal:
+Modul: mn_stats.py
+Osztály: StatisztikaMN
+Függvény: normalizal_mn(adatok)
+Grafikai modul: tkinter.
+Eseménykezelés: gombnyomásokhoz kötött metódusok.
+Opcionális részek közül megvalósítva: fájlkezelés (TXT/CSV), adatbáziskezelés (SQLite).
+
+Fájlok
+main.py
+
+Indítja a tkinter főablakot és a StatisztikaAppMN alkalmazást.
+app_mn.py
+
+Tkinteres grafikus felület és vezérlő logika:
+betolt_fajl(): TXT/CSV beolvasás
+general_veletlen(): 50 random valós szám 0–100 között
+futtat_elemzes(): N, átlag, medián, módusz, min, max kiírása
+normalizal(): 0–1 min–max skálázás
+mentes_txt(), mentes_csv(): aktuális adatsor mentése
+mentes_sql(): statisztikai összefoglaló mentése SQLite-ba
+megjelenit_osszefoglalas(): utolsó 10 bejegyzés lekérése az adatbázisból
+
+mn_stats.py
+StatisztikaMN: átlag, medián, módusz, minimum, maximum, gyakoriság
+normalizal_mn(): min–max normalizálás
+
+Adatbázis
+Fájl: mn_adatok.db
+Tábla: mn_mintak
+
+Oszlopok: id (PK), forras (TEXT), n (INT), atlag (REAL), median (REAL), modusz (REAL), min (REAL), max (REAL), datum (TIMESTAMP DEFAULT CURRENT_TIMESTAMP)
+
+Használat
+Python futtatása: python main.py
+
+A főablakban:
+“Fájl betöltése (TXT/CSV)”: válassz fájlt, a program minden sorból/cellából számot olvas.
+“Véletlen generálása”: 50 véletlen szám hozzáadása az adatsorhoz.
+“Elemzés futtatása”: N/átlag/medián/módusz/min/max kiírása a naplómezőbe.
+“Normalizálás (0–1)”: az aktuális adatsor 0–1 tartományra skálázása.
+“Mentés TXT/CSV”: adatsor mentése.
+“Mentés SQL”: a minta statisztikai összefoglalójának mentése az adatbázisba.
+“SQL összefoglaló”: az utolsó 10 tárolt összefoglaló listázása.
+
+Fájlformátumok
+TXT: soronként egy szám (tizedes pont vagy vessző elfogadott, vesszőt ponttá alakítjuk).
+CSV: bármennyi oszlop/sor; minden nem üres cellát számmá próbálunk alakítani.
+Megjegyzések
+A “Véletlen generálása” darabszámot növel (N), az összeget nem állítja be fixen; normalizálás után a Min ≈ 0, Max ≈ 1, az összegek jellemzően ~N/2 körül alakulnak.
+A program nem használ külső csomagokat (offline verzió), csak a Python beépített moduljait, így telepítés nélkül futtatható.
+Tiltott témák kerülve (nem játék, nem kocka, nem számológép stb.); a saját modul/osztály/függvény neve tartalmazza az MN monogramot.
+Követelmények összefoglalása a beadandóhoz
+Legalább egy tanult, egy bemutatandó és egy saját modul: teljesítve.
+Legalább egy saját függvény és saját osztály: teljesítve (normalizal_mn, StatisztikaMN).
+Grafikai modul és eseménykezelés: teljesítve (tkinter + gombok).
+Opcionális elemek: fájlkezelés (TXT/CSV), adatbázis (SQLite).
+Readme tartalmazza a hallgató nevét, leírást, modulokat, függvényeket, osztályt és futtatási leírást.
